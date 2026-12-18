@@ -8,26 +8,30 @@ needed when the PATH changes.
 
 ## USAGE
 
-```javascript
-const which = require('which')
+In an ES module (for example, `example.mjs`):
 
-// async usage
-// rejects if not found
+```javascript
+import { dirname } from 'node:path'
+import which from 'which'
+
+// Rejects if node is not found.
 const resolved = await which('node')
 
-// if nothrow option is used, returns null if not found
-const resolvedOrNull = await which('node', { nothrow: true })
+// Returns null instead of rejecting if the executable is not found.
+const resolvedOrNull = await which('missing-command', { nothrow: true })
 
-// sync usage
-// throws if not found
-const resolved = which.sync('node')
+// The synchronous API throws if node is not found.
+const resolvedSync = which.sync('node')
+const resolvedSyncOrNull = which.sync('missing-command', { nothrow: true })
 
-// if nothrow option is used, returns null if not found
-const resolvedOrNull = which.sync('node', { nothrow: true })
-
-// Pass options to override the PATH and PATHEXT environment vars.
-await which('node', { path: someOtherPath, pathExt: somePathExt })
+// Override PATH and, on Windows, PATHEXT for a single lookup.
+const nodePath = await which('node', {
+  path: dirname(process.execPath),
+  pathExt: '.EXE',
+})
 ```
+
+In CommonJS, use `const which = require('which')` and place `await` inside an async function.
 
 ## CLI USAGE
 
