@@ -11,10 +11,6 @@ const usage = (err) => {
   process.exit(1)
 }
 
-if (!argv.length) {
-  return usage()
-}
-
 let dashdash = false
 const [commands, flags] = argv.reduce((acc, arg) => {
   if (dashdash || arg === '--') {
@@ -39,6 +35,10 @@ const [commands, flags] = argv.reduce((acc, arg) => {
 
   return acc
 }, [[], {}])
+
+if (!commands.length) {
+  return usage()
+}
 
 for (const command of commands) {
   try {

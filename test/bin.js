@@ -93,13 +93,15 @@ t.test('cli flags', async (t) => {
   }
 })
 
-t.test('shows usage', async (t) => {
-  const { code, signal, out, err } = await which()
-  t.equal(signal, null)
-  t.equal(code, 1)
-  t.equal(err, 'usage: which [-as] program ...')
-  t.equal(out, '')
-})
+for (const args of [[], ['-s'], ['-as'], ['--']]) {
+  t.test(`shows usage without a program: ${JSON.stringify(args)}`, async (t) => {
+    const { code, signal, out, err } = await which(args)
+    t.equal(signal, null)
+    t.equal(code, 1)
+    t.equal(err, 'usage: which [-as] program ...')
+    t.equal(out, '')
+  })
+}
 
 t.test('complains about unknown flag', async (t) => {
   const { code, signal, out, err } = await which(['node', '-sax'])
